@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Caveat:wght@500;700&family=Permanent+Marker&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: #6B0000;
+  font-family: 'Lato', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════
+   PAGE 1 — COVER
+══════════════════════════════ */
+#page-cover {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #A00020 0%, #6B0000 60%, #3d0000 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.floating-hearts { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.h-particle {
+  position:absolute; bottom:-20px; opacity:0;
+  animation: rise var(--dur) ease-in var(--delay) infinite;
+}
+@keyframes rise {
+  0%   { opacity:.7; transform: translateY(0) rotate(0deg); }
+  100% { opacity:0;  transform: translateY(-105vh) rotate(360deg); }
+}
+
+.gift-box {
+  width:140px; height:130px; position:relative;
+  animation: float 3s ease-in-out infinite;
+  margin-bottom:28px;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,.5));
+}
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50%      { transform:translateY(-12px); }
+}
+.gift-body {
+  width:140px; height:100px; position:absolute; bottom:0;
+  background: linear-gradient(135deg,#fff9f5,#ffe8dc);
+  border-radius:8px; border:2px solid rgba(255,255,255,.5); overflow:hidden;
+}
+.gift-body::after  { content:''; position:absolute; top:0; left:50%; transform:translateX(-50%); width:14px; height:100%; background:linear-gradient(180deg,#C41E3A,#ff6b8a); }
+.gift-body::before { content:''; position:absolute; left:0; top:50%; transform:translateY(-50%); height:14px; width:100%; background:linear-gradient(90deg,#C41E3A,#ff6b8a); }
+.gift-lid {
+  width:148px; height:30px; position:absolute; top:0; left:-4px;
+  background:linear-gradient(135deg,#fff3ee,#ffd5c5);
+  border-radius:6px; border:2px solid rgba(255,255,255,.5); overflow:hidden;
+}
+.gift-lid::after { content:''; position:absolute; top:0; left:50%; transform:translateX(-50%); width:14px; height:100%; background:linear-gradient(180deg,#C41E3A,#ff6b8a); }
+.bow { position:absolute; top:-18px; left:50%; transform:translateX(-50%); width:60px; height:40px; }
+.bow-loop { width:26px; height:20px; background:radial-gradient(ellipse,#ff6b8a,#C41E3A); border-radius:50% 50% 0 50%; position:absolute; top:8px; }
+.bow-loop.l { left:0; transform:rotate(-30deg); }
+.bow-loop.r { right:0; transform:rotate(30deg) scaleX(-1); }
+.bow-center { width:14px; height:14px; background:#C41E3A; border-radius:50%; position:absolute; top:12px; left:50%; transform:translateX(-50%); box-shadow:0 2px 6px rgba(0,0,0,.3); }
+
+.cover-name    { font-family:'Dancing Script',cursive; color:#fff; font-size:2.8rem; text-shadow:0 2px 20px rgba(0,0,0,.3); margin-bottom:8px; }
+.cover-tagline { color:rgba(255,255,255,.65); font-size:.85rem; letter-spacing:3px; text-transform:uppercase; margin-bottom:44px; }
+.open-btn {
+  background:transparent; border:2px solid rgba(255,255,255,.8); color:#fff;
+  padding:14px 40px; font-family:'Dancing Script',cursive; font-size:1.4rem;
+  border-radius:50px; cursor:pointer; transition:all .3s; backdrop-filter:blur(10px);
+}
+.open-btn:hover { background:rgba(255,255,255,.15); transform:scale(1.05); box-shadow:0 0 30px rgba(255,182,193,.4); }
+
+/* ══════════════════════════════
+   PAGE 2 — MAIN GIFT
+══════════════════════════════ */
+#page-gift {
+  display:none;
+  background: radial-gradient(ellipse at 30% 20%, #A00020, #6B0000 55%, #3d0000);
+  min-height:100vh;
+  padding:0 0 60px;
+  position:relative;
+}
+
+/* ── SECTION 1: FAVORITE PERSON (leopard star + teddy + photo) ── */
+#section-fav {
+  position:relative;
+  width:100%;
+  min-height:420px;
+  overflow:hidden;
+  background: radial-gradient(ellipse at 40% 50%, #900018 0%, #5a0000 100%);
+  padding: 30px 20px 20px;
+}
+
+/* Leopard star — big, left-center */
+.leopard-star {
+  position:absolute;
+  width:280px; height:280px;
+  left:-40px; top:50%;
+  transform:translateY(-50%);
+  z-index:1;
+}
+.leopard-star svg { width:100%; height:100%; }
+
+/* Small red star accent */
+.red-star {
+  position:absolute;
+  left:30px; bottom:30px;
+  font-size:2.2rem; z-index:2;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.4));
+}
+
+/* Teddy bear — center-left */
+.teddy-wrap {
+  position:absolute;
+  left:60px; top:50%;
+  transform:translateY(-48%);
+  z-index:3;
+  width:190px;
+  animation: float 3.5s ease-in-out infinite;
+}
+.teddy-wrap svg { width:100%; height:auto; }
+
+/* Favorite person text — top right */
+.fav-text {
+  position:absolute;
+  right:16px; top:22px;
+  z-index:4;
+  background:#fff;
+  padding:10px 14px 10px 18px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 5% 100%, 0 80%);
+  box-shadow:3px 3px 0 rgba(0,0,0,.2);
+  max-width:170px;
+}
+.fav-text span {
+  font-family:'Permanent Marker', cursive;
+  color:#8B0000;
+  font-size:1.6rem;
+  line-height:1.15;
+  display:block;
+}
+
+/* Polaroid photo — right side */
+.polaroid {
+  position:absolute;
+  right:16px; bottom:20px;
+  z-index:5;
+  width:145px;
+  background:#fff;
+  padding:7px 7px 28px 7px;
+  box-shadow:4px 6px 18px rgba(0,0,0,.5);
+  transform:rotate(3deg);
+  cursor:pointer;
+  transition:transform .2s;
+}
+.polaroid:hover { transform:rotate(1deg) scale(1.04); }
+.polaroid img, .polaroid .photo-placeholder {
+  width:100%; height:115px; object-fit:cover;
+  display:block;
+}
+.polaroid .photo-placeholder {
+  background:rgba(255,255,255,.08);
+  border:2px dashed rgba(139,0,0,.3);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  color:rgba(139,0,0,.5); font-size:.7rem; text-align:center; gap:4px;
+}
+.polaroid .photo-placeholder .pi { font-size:1.6rem; }
+.polaroid-label {
+  text-align:center; margin-top:4px;
+  font-family:'Dancing Script',cursive; color:#8B0000; font-size:.85rem;
+}
+
+/* Candle / lighter decorative sticker */
+.deco-lighter {
+  position:absolute;
+  left:14px; bottom:24px;
+  font-size:2rem; z-index:6;
+  animation: flicker 1.5s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  from { filter:brightness(1); }
+  to   { filter:brightness(1.4) drop-shadow(0 0 6px orange); }
+}
+
+/* ── SECTION 2: FLOWER RAIN ── */
+#section-flowers {
+  background:rgba(0,0,0,.15);
+  padding:22px 20px;
+  text-align:center;
+  border-top:1px solid rgba(255,255,255,.07);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.sec-label {
+  font-family:'Caveat',cursive; color:#FFB6C1;
+  font-size:1rem; letter-spacing:2px; text-transform:uppercase;
+  margin-bottom:12px; opacity:.85;
+}
+.rain-btn {
+  background:transparent; border:2px solid rgba(255,255,255,.75); color:#fff;
+  padding:11px 30px; font-family:'Dancing Script',cursive; font-size:1.3rem;
+  border-radius:50px; cursor:pointer; transition:all .25s; margin:4px;
+}
+.rain-btn:hover { background:rgba(255,255,255,.12); }
+.stop-btn {
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); color:rgba(255,255,255,.6);
+  padding:11px 22px; font-size:.85rem; border-radius:50px; cursor:pointer; transition:all .25s; margin:4px;
+}
+.stop-btn:hover { background:rgba(255,255,255,.15); color:#fff; }
+
+/* ── SECTION 3: LETTER ── */
+#section-letter {
+  padding:22px 20px;
+}
+.letter-card {
+  background:#2a2a2a;
+  border-radius:14px; padding:22px;
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:inset 0 2px 20px rgba(0,0,0,.3);
+  position:relative;
+}
+.wax-seal {
+  width:52px; height:52px;
+  background:radial-gradient(circle,#cc1122,#880011);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-family:'Dancing Script',cursive; font-size:1.3rem; font-weight:700;
+  box-shadow:0 4px 14px rgba(0,0,0,.4), inset 0 1px 3px rgba(255,255,255,.2);
+  margin-bottom:14px;
+}
+.letter-from {
+  font-family:'Dancing Script',cursive;
+  color:rgba(255,255,255,.7); font-size:1.05rem;
+  line-height:1.8; margin-bottom:14px;
+}
+.letter-body {
+  font-family:'Lato',sans-serif;
+  color:rgba(255,255,255,.82); font-size:.84rem;
+  line-height:1.95; font-style:italic;
+  min-height:70px;
+}
+
+/* ── EDIT BUTTON ── */
+.edit-btn {
+  display:inline-block; margin-top:14px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.2); color:rgba(255,255,255,.65);
+  padding:7px 18px; border-radius:20px; font-size:.78rem; cursor:pointer;
+  transition:all .2s;
+}
+.edit-btn:hover { background:rgba(255,182,193,.2); border-color:#FFB6C1; color:#fff; }
+
+/* ── CATS ── */
+#section-cats {
+  padding:16px 20px;
+  display:flex; justify-content:center; gap:14px; font-size:3rem;
+}
+
+.made-with {
+  text-align:center; color:rgba(255,255,255,.2);
+  font-size:.7rem; letter-spacing:2px; padding-bottom:16px;
+}
+
+/* ══════════════════════════════
+   FLOWER CANVAS (fixed overlay)
+══════════════════════════════ */
+#flower-canvas {
+  position:fixed; inset:0;
+  pointer-events:none; z-index:999; overflow:hidden;
+}
+.fall-flower {
+  position:absolute; top:-120px;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+@keyframes flowerFall {
+  0%   { opacity:0;   transform:translateY(0) rotate(var(--rot-start,0deg)) scale(0.85); }
+  6%   { opacity:1; }
+  88%  { opacity:0.9; }
+  100% { opacity:0;   transform:translateY(115vh) rotate(var(--rot-end,180deg)) scale(1.05); }
+}
+
+/* ══════════════════════════════
+   EDIT MODAL
+══════════════════════════════ */
+.edit-overlay {
+  position:fixed; inset:0;
+  background:rgba(0,0,0,.88);
+  z-index:1000; display:none;
+  align-items:center; justify-content:center; padding:20px;
+}
+.edit-overlay.open { display:flex; }
+.edit-box {
+  background:#1a0a0a;
+  border:1px solid rgba(255,182,193,.3);
+  border-radius:20px; padding:28px;
+  width:100%; max-width:460px;
+}
+.edit-box h3 { font-family:'Dancing Script',cursive; color:#FFB6C1; font-size:1.6rem; margin-bottom:18px; }
+.edit-box label { display:block; color:rgba(255,255,255,.55); font-size:.78rem; letter-spacing:1px; text-transform:uppercase; margin-bottom:5px; margin-top:14px; }
+.edit-box input, .edit-box textarea {
+  width:100%; background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:10px; color:#fff; padding:11px 13px;
+  font-family:'Lato',sans-serif; font-size:.88rem;
+  resize:vertical; outline:none; transition:border-color .2s;
+}
+.edit-box input:focus, .edit-box textarea:focus { border-color:#FFB6C1; }
+.edit-box textarea { min-height:120px; }
+.btn-row { display:flex; gap:10px; margin-top:20px; }
+.btn-save   { flex:1; padding:12px; border-radius:10px; border:none; cursor:pointer; background:#C41E3A; color:#fff; font-family:'Dancing Script',cursive; font-size:1.1rem; transition:background .2s; }
+.btn-save:hover { background:#e62550; }
+.btn-cancel { flex:1; padding:12px; border-radius:10px; border:none; cursor:pointer; background:rgba(255,255,255,.1); color:#fff; font-family:'Dancing Script',cursive; font-size:1.1rem; }
+.btn-cancel:hover { background:rgba(255,255,255,.18); }
+
+input[type="file"] { display:none; }
+
+/* ── Page title bar ── */
+.page-topbar {
+  padding:26px 20px 10px;
+  text-align:center;
+}
+.page-topbar h1 {
+  font-family:'Dancing Script',cursive;
+  color:#fff; font-size:2.2rem;
+  text-shadow:0 0 30px rgba(255,182,193,.5);
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ COVER PAGE ══════════════ -->
+<div id="page-cover">
+  <div class="floating-hearts" id="hearts-cover"></div>
+
+  <div class="gift-box">
+    <div class="bow">
+      <div class="bow-loop l"></div>
+      <div class="bow-loop r"></div>
+      <div class="bow-center"></div>
+    </div>
+    <div class="gift-lid"></div>
+    <div class="gift-body"></div>
+  </div>
+
+  <div class="cover-name">For <span id="display-recipient">KONTOL</span></div>
+  <div class="cover-tagline">made this myself just 4 you</div>
+  <button class="open-btn" onclick="openGift()">💌 Buka Hadiahmu</button>
+</div>
+
+<!-- ══════════════ GIFT PAGE ══════════════ -->
+<div id="page-gift">
+
+  <div class="page-topbar">
+    <h1>✨ Untuk Kamu ✨</h1>
+  </div>
+
+  <!-- ① FAVORITE PERSON SECTION -->
+  <div id="section-fav">
+
+    <!-- Big Leopard Star (SVG drawn) -->
+    <div class="leopard-star">
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="starClip">
+            <polygon points="150,10 190,110 300,110 215,175 245,280 150,215 55,280 85,175 0,110 110,110"/>
+          </clipPath>
+        </defs>
+        <!-- Leopard fill background -->
+        <rect width="300" height="300" fill="#D4A85A" clip-path="url(#starClip)"/>
+        <!-- Leopard spots -->
+        <g clip-path="url(#starClip)" fill="#5a3200" opacity="0.75">
+          <ellipse cx="60"  cy="50"  rx="10" ry="7" transform="rotate(-20,60,50)"/>
+          <ellipse cx="80"  cy="65"  rx="7"  ry="5" transform="rotate(10,80,65)"/>
+          <ellipse cx="50"  cy="75"  rx="8"  ry="6" transform="rotate(-10,50,75)"/>
+          <ellipse cx="130" cy="30"  rx="12" ry="7" transform="rotate(15,130,30)"/>
+          <ellipse cx="160" cy="50"  rx="9"  ry="6" transform="rotate(-5,160,50)"/>
+          <ellipse cx="110" cy="60"  rx="7"  ry="5" transform="rotate(20,110,60)"/>
+          <ellipse cx="200" cy="40"  rx="11" ry="7" transform="rotate(-15,200,40)"/>
+          <ellipse cx="240" cy="65"  rx="9"  ry="6" transform="rotate(10,240,65)"/>
+          <ellipse cx="220" cy="90"  rx="8"  ry="5" transform="rotate(-20,220,90)"/>
+          <ellipse cx="270" cy="110" rx="10" ry="6" transform="rotate(5,270,110)"/>
+          <ellipse cx="40"  cy="130" rx="11" ry="7" transform="rotate(-10,40,130)"/>
+          <ellipse cx="70"  cy="150" rx="8"  ry="5" transform="rotate(15,70,150)"/>
+          <ellipse cx="100" cy="120" rx="10" ry="6" transform="rotate(-5,100,120)"/>
+          <ellipse cx="140" cy="140" rx="13" ry="8" transform="rotate(10,140,140)"/>
+          <ellipse cx="180" cy="120" rx="9"  ry="6" transform="rotate(-15,180,120)"/>
+          <ellipse cx="230" cy="140" rx="10" ry="7" transform="rotate(5,230,140)"/>
+          <ellipse cx="260" cy="160" rx="8"  ry="5" transform="rotate(-10,260,160)"/>
+          <ellipse cx="50"  cy="190" rx="12" ry="7" transform="rotate(20,50,190)"/>
+          <ellipse cx="90"  cy="200" rx="8"  ry="5" transform="rotate(-5,90,200)"/>
+          <ellipse cx="120" cy="180" rx="9"  ry="6" transform="rotate(10,120,180)"/>
+          <ellipse cx="160" cy="200" rx="11" ry="7" transform="rotate(-20,160,200)"/>
+          <ellipse cx="200" cy="185" rx="9"  ry="6" transform="rotate(15,200,185)"/>
+          <ellipse cx="240" cy="200" rx="10" ry="6" transform="rotate(-5,240,200)"/>
+          <ellipse cx="80"  cy="240" rx="11" ry="7" transform="rotate(10,80,240)"/>
+          <ellipse cx="130" cy="250" rx="9"  ry="5" transform="rotate(-15,130,250)"/>
+          <ellipse cx="170" cy="255" rx="10" ry="6" transform="rotate(5,170,255)"/>
+          <ellipse cx="220" cy="245" rx="11" ry="7" transform="rotate(-10,220,245)"/>
+        </g>
+        <!-- Star border -->
+        <polygon points="150,10 190,110 300,110 215,175 245,280 150,215 55,280 85,175 0,110 110,110"
+          fill="none" stroke="white" stroke-width="4" opacity="0.6"/>
+      </svg>
+    </div>
+
+    <!-- Small red star -->
+    <div class="red-star">⭐</div>
+
+    <!-- Teddy Bear (SVG drawn) -->
+    <div class="teddy-wrap">
+      <svg viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg">
+        <!-- Body -->
+        <ellipse cx="100" cy="145" rx="62" ry="70" fill="#7B4F2E"/>
+        <!-- Belly -->
+        <ellipse cx="100" cy="155" rx="38" ry="42" fill="#C8956A"/>
+        <!-- Left ear -->
+        <circle cx="52"  cy="42" r="24" fill="#7B4F2E"/>
+        <circle cx="52"  cy="42" r="14" fill="#C8956A"/>
+        <!-- Right ear -->
+        <circle cx="148" cy="42" r="24" fill="#7B4F2E"/>
+        <circle cx="148" cy="42" r="14" fill="#C8956A"/>
+        <!-- Head -->
+        <circle cx="100" cy="78" r="52" fill="#7B4F2E"/>
+        <!-- Snout -->
+        <ellipse cx="100" cy="96" rx="22" ry="16" fill="#C8956A"/>
+        <!-- Nose -->
+        <ellipse cx="100" cy="89" rx="9" ry="6" fill="#3D1F0A"/>
+        <!-- Mouth -->
+        <path d="M91,97 Q100,106 109,97" stroke="#3D1F0A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Heart eyes -->
+        <path d="M82,68 C82,63 76,60 76,66 C76,60 70,63 70,68 C70,73 76,79 76,79 C76,79 82,73 82,68Z" fill="#C41E3A"/>
+        <path d="M112,68 C112,63 106,60 106,66 C106,60 100,63 100,68 C100,73 106,79 106,79 C106,79 112,73 112,68Z" fill="#C41E3A"/>
+        <!-- Arms -->
+        <ellipse cx="38"  cy="145" rx="22" ry="40" fill="#7B4F2E" transform="rotate(-20,38,145)"/>
+        <ellipse cx="162" cy="145" rx="22" ry="40" fill="#7B4F2E" transform="rotate(20,162,145)"/>
+        <!-- Legs -->
+        <ellipse cx="72"  cy="205" rx="24" ry="28" fill="#7B4F2E"/>
+        <ellipse cx="128" cy="205" rx="24" ry="28" fill="#7B4F2E"/>
+        <!-- Paw pads -->
+        <ellipse cx="72"  cy="220" rx="16" ry="10" fill="#C8956A"/>
+        <ellipse cx="128" cy="220" rx="16" ry="10" fill="#C8956A"/>
+        <!-- Little heart on belly -->
+        <path d="M106,148 C106,144 102,142 100,145 C98,142 94,144 94,148 C94,152 100,158 100,158 C100,158 106,152 106,148Z" fill="#C41E3A" opacity="0.9"/>
+      </svg>
+    </div>
+
+    <!-- "favorite person" speech bubble -->
+    <div class="fav-text">
+      <span>favorite<br>person</span>
+    </div>
+
+    <!-- Polaroid photo slot -->
+    <div class="polaroid" onclick="document.getElementById('photoInput').click()" id="polaroid-wrap">
+      <div class="photo-placeholder" id="photo-ph">
+        <span class="pi">📸</span>
+        <span>Upload foto<br>berdua kamu</span>
+      </div>
+      <div class="polaroid-label" id="polar-label">our photo 🤍</div>
+    </div>
+    <input type="file" id="photoInput" accept="image/*" onchange="loadPhoto(this)">
+
+    <!-- Lighter/candle sticker -->
+    <div class="deco-lighter">🕯️</div>
+
+  </div><!-- /section-fav -->
+
+  <!-- ② FLOWER RAIN -->
+  <div id="section-flowers">
+    <div class="sec-label">🌸 Hujan Bunga</div>
+    <button class="rain-btn" onclick="startFlowers()">🌸 Hujankan Bunga!</button>
+    <button class="stop-btn" onclick="stopFlowers()">✕ Stop</button>
+  </div>
+
+  <!-- ③ LETTER -->
+  <div id="section-letter">
+    <div class="sec-label" style="margin-bottom:12px">💌 Surat Cinta</div>
+    <div class="letter-card">
+      <div class="wax-seal" id="seal-initial">❤</div>
+      <div class="letter-from">
+        From : <span id="display-from">Namamu</span><br>
+        For &nbsp;: <span id="display-to">Namadia</span>
+      </div>
+      <div class="letter-body" id="display-message">I wish I could take whatever is hurting you and carry it for a while so you could rest. Please don't worry about anything else right now. Your only job is to sleep in, drink plenty of water, let yourself be soft. I'm thinking of you every hour, wanting to smooth your hair back and quietly sit beside you. You don't have to be brave or cheerful for me. Just get better slowly, gently. I love you, and I'll be right here.</div>
+    </div>
+    <button class="edit-btn" onclick="openEdit()">✏️ Edit Nama & Pesan</button>
+  </div>
+
+  <!-- ④ CATS -->
+  <div id="section-cats">
+    <span>🐱</span><span>🐈‍⬛</span><span>🐾</span>
+  </div>
+
+  <div class="made-with">Made with ♥ just for you · Flowers</div>
+
+</div><!-- /page-gift -->
+
+<!-- Flower canvas -->
+<div id="flower-canvas"></div>
+
+<!-- ══════════════ EDIT MODAL ══════════════ -->
+<div class="edit-overlay" id="editOverlay">
+  <div class="edit-box">
+    <h3>✏️ Personalisasi</h3>
+
+    <label>Nama penerima (cover)</label>
+    <input type="text" id="inp-recipient" placeholder="contoh: Sayang, Jim …">
+
+    <label>Dari</label>
+    <input type="text" id="inp-from" placeholder="Nama kamu">
+
+    <label>Untuk</label>
+    <input type="text" id="inp-to" placeholder="Nama dia">
+
+    <label>Label foto polaroid</label>
+    <input type="text" id="inp-label" placeholder="our photo 🤍">
+
+    <label>Pesan / Surat</label>
+    <textarea id="inp-message" placeholder="Tulis pesan dari hatimu…"></textarea>
+
+    <div class="btn-row">
+      <button class="btn-cancel" onclick="closeEdit()">Batal</button>
+      <button class="btn-save"   onclick="saveEdit()">Simpan 💾</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Heart particles on cover ──
+const hc = document.getElementById('hearts-cover');
+['💕','💗','💓','🌹','✨','💫','🌸','🌺'].forEach((ch,i)=>{
+  for(let j=0;j<3;j++){
+    const el=document.createElement('div');
+    el.className='h-particle';
+    el.textContent=ch;
+    el.style.cssText=`left:${Math.random()*100}%;font-size:${.8+Math.random()*1.1}rem;--dur:${4+Math.random()*5}s;--delay:${Math.random()*7}s`;
+    hc.appendChild(el);
+  }
+});
+
+// ── Open gift ──
+function openGift(){
+  document.getElementById('page-cover').style.display='none';
+  document.getElementById('page-gift').style.display='block';
+  window.scrollTo(0,0);
+}
+
+// ── Photo load ──
+function loadPhoto(inp){
+  if(!inp.files[0]) return;
+  const url=URL.createObjectURL(inp.files[0]);
+  const wrap=document.getElementById('polaroid-wrap');
+  // remove placeholder, insert img
+  const ph=document.getElementById('photo-ph');
+  if(ph) ph.remove();
+  let img=wrap.querySelector('img');
+  if(!img){ img=document.createElement('img'); wrap.insertBefore(img,wrap.firstChild); }
+  img.src=url; img.style.cssText='width:100%;height:115px;object-fit:cover;display:block;';
+}
+
+// ── Edit modal ──
+function openEdit(){
+  document.getElementById('inp-recipient').value=document.getElementById('display-recipient').textContent;
+  document.getElementById('inp-from').value=document.getElementById('display-from').textContent;
+  document.getElementById('inp-to').value=document.getElementById('display-to').textContent;
+  document.getElementById('inp-label').value=document.getElementById('polar-label').textContent;
+  document.getElementById('inp-message').value=document.getElementById('display-message').textContent;
+  document.getElementById('editOverlay').classList.add('open');
+}
+function closeEdit(){ document.getElementById('editOverlay').classList.remove('open'); }
+function saveEdit(){
+  const rec=document.getElementById('inp-recipient').value.trim();
+  const from=document.getElementById('inp-from').value.trim();
+  const to=document.getElementById('inp-to').value.trim();
+  const lbl=document.getElementById('inp-label').value.trim();
+  const msg=document.getElementById('inp-message').value.trim();
+  if(rec) document.getElementById('display-recipient').textContent=rec;
+  if(from){ document.getElementById('display-from').textContent=from; document.getElementById('seal-initial').textContent=from.charAt(0).toUpperCase()||'❤'; }
+  if(to)  document.getElementById('display-to').textContent=to;
+  if(lbl) document.getElementById('polar-label').textContent=lbl;
+  if(msg) document.getElementById('display-message').textContent=msg;
+  closeEdit();
+}
+document.getElementById('editOverlay').addEventListener('click',function(e){ if(e.target===this) closeEdit(); });
+
+// ── Realistic SVG Falling Flowers ──
+// Each flower type is an inline SVG string
+const flowerSVGs = [
+  // Rose (pink)
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><g transform="translate(40,40)">
+    <ellipse rx="18" ry="14" fill="#e75480" opacity="0.9" transform="rotate(0)"/>
+    <ellipse rx="18" ry="14" fill="#f472a0" opacity="0.85" transform="rotate(45) translate(8,0)"/>
+    <ellipse rx="18" ry="14" fill="#d44070" opacity="0.85" transform="rotate(90) translate(8,0)"/>
+    <ellipse rx="18" ry="14" fill="#f08caa" opacity="0.85" transform="rotate(135) translate(8,0)"/>
+    <ellipse rx="18" ry="14" fill="#e75480" opacity="0.85" transform="rotate(180) translate(8,0)"/>
+    <ellipse rx="18" ry="14" fill="#c93060" opacity="0.85" transform="rotate(225) translate(8,0)"/>
+    <ellipse rx="18" ry="14" fill="#f472a0" opacity="0.85" transform="rotate(270) translate(8,0)"/>
+    <ellipse rx="18" ry="14" fill="#e75480" opacity="0.85" transform="rotate(315) translate(8,0)"/>
+    <circle r="10" fill="#c41e3a" opacity="0.95"/>
+    <circle r="5" fill="#ff6b8a"/>
+  </g></svg>`,
+  // Daisy (white/yellow)
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><g transform="translate(40,40)">
+    <ellipse rx="22" ry="9" fill="#fff" opacity="0.95" transform="rotate(0) translate(0,-14)"/>
+    <ellipse rx="22" ry="9" fill="#fff" opacity="0.9" transform="rotate(30) translate(0,-14)"/>
+    <ellipse rx="22" ry="9" fill="#fff0f5" opacity="0.9" transform="rotate(60) translate(0,-14)"/>
+    <ellipse rx="22" ry="9" fill="#fff" opacity="0.9" transform="rotate(90) translate(0,-14)"/>
+    <ellipse rx="22" ry="9" fill="#fff0f5" opacity="0.9" transform="rotate(120) translate(0,-14)"/>
+    <ellipse rx="22" ry="9" fill="#fff" opacity="0.9" transform="rotate(150) translate(0,-14)"/>
+    <ellipse rx="22" ry="9" fill="#fff" opacity="0.9" transform="rotate(180) translate(0,-14)"/>
+    <ellipse rx="22" ry="9" fill="#fff0f5" opacity="0.9" transform="rotate(210) translate(0,-14)"/>
+    <ellipse rx="22" ry="9" fill="#fff" opacity="0.9" transform="rotate(240) translate(0,-14)"/>
+    <ellipse rx="22" ry="9" fill="#fff0f5" opacity="0.9" transform="rotate(270) translate(0,-14)"/>
+    <ellipse rx="22" ry="9" fill="#fff" opacity="0.9" transform="rotate(300) translate(0,-14)"/>
+    <ellipse rx="22" ry="9" fill="#fff0f5" opacity="0.9" transform="rotate(330) translate(0,-14)"/>
+    <circle r="13" fill="#FFD700"/>
+    <circle r="7" fill="#FFA500"/>
+  </g></svg>`,
+  // Hibiscus / big red
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><g transform="translate(40,40)">
+    <path d="M0,-28 C8,-20 14,-10 0,0 C-14,-10 -8,-20 0,-28Z" fill="#cc0022" opacity="0.9"/>
+    <path d="M0,-28 C8,-20 14,-10 0,0 C-14,-10 -8,-20 0,-28Z" fill="#e60030" opacity="0.9" transform="rotate(72)"/>
+    <path d="M0,-28 C8,-20 14,-10 0,0 C-14,-10 -8,-20 0,-28Z" fill="#cc0022" opacity="0.9" transform="rotate(144)"/>
+    <path d="M0,-28 C8,-20 14,-10 0,0 C-14,-10 -8,-20 0,-28Z" fill="#e60030" opacity="0.9" transform="rotate(216)"/>
+    <path d="M0,-28 C8,-20 14,-10 0,0 C-14,-10 -8,-20 0,-28Z" fill="#cc0022" opacity="0.9" transform="rotate(288)"/>
+    <circle r="8" fill="#FFD700"/>
+    <circle r="4" fill="#FF8C00"/>
+  </g></svg>`,
+  // Pink gerbera daisy
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><g transform="translate(40,40)">
+    <ellipse rx="20" ry="7" fill="#ff69b4" opacity="0.9" transform="rotate(0) translate(0,-13)"/>
+    <ellipse rx="20" ry="7" fill="#ff85c2" opacity="0.9" transform="rotate(36) translate(0,-13)"/>
+    <ellipse rx="20" ry="7" fill="#ff69b4" opacity="0.9" transform="rotate(72) translate(0,-13)"/>
+    <ellipse rx="20" ry="7" fill="#ff85c2" opacity="0.9" transform="rotate(108) translate(0,-13)"/>
+    <ellipse rx="20" ry="7" fill="#ff69b4" opacity="0.9" transform="rotate(144) translate(0,-13)"/>
+    <ellipse rx="20" ry="7" fill="#ff85c2" opacity="0.9" transform="rotate(180) translate(0,-13)"/>
+    <ellipse rx="20" ry="7" fill="#ff69b4" opacity="0.9" transform="rotate(216) translate(0,-13)"/>
+    <ellipse rx="20" ry="7" fill="#ff85c2" opacity="0.9" transform="rotate(252) translate(0,-13)"/>
+    <ellipse rx="20" ry="7" fill="#ff69b4" opacity="0.9" transform="rotate(288) translate(0,-13)"/>
+    <ellipse rx="20" ry="7" fill="#ff85c2" opacity="0.9" transform="rotate(324) translate(0,-13)"/>
+    <circle r="11" fill="#cc0066"/>
+    <circle r="5" fill="#ff3399"/>
+  </g></svg>`,
+  // Purple flower
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><g transform="translate(40,40)">
+    <ellipse rx="18" ry="10" fill="#9b59b6" opacity="0.9" transform="rotate(0) translate(0,-12)"/>
+    <ellipse rx="18" ry="10" fill="#8e44ad" opacity="0.9" transform="rotate(60) translate(0,-12)"/>
+    <ellipse rx="18" ry="10" fill="#9b59b6" opacity="0.9" transform="rotate(120) translate(0,-12)"/>
+    <ellipse rx="18" ry="10" fill="#8e44ad" opacity="0.9" transform="rotate(180) translate(0,-12)"/>
+    <ellipse rx="18" ry="10" fill="#9b59b6" opacity="0.9" transform="rotate(240) translate(0,-12)"/>
+    <ellipse rx="18" ry="10" fill="#8e44ad" opacity="0.9" transform="rotate(300) translate(0,-12)"/>
+    <circle r="10" fill="#f1c40f"/>
+    <circle r="5" fill="#f39c12"/>
+  </g></svg>`,
+  // Tulip (red)
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 80"><g>
+    <path d="M30,65 Q10,50 12,30 Q20,10 30,5 Q40,10 48,30 Q50,50 30,65Z" fill="#e60030" opacity="0.9"/>
+    <path d="M30,65 Q15,52 18,32 Q24,14 30,10" fill="none" stroke="#ff6680" stroke-width="2"/>
+    <path d="M30,65 Q24,58 22,48" fill="none" stroke="#c00028" stroke-width="1.5"/>
+    <rect x="28" y="62" width="4" height="14" rx="2" fill="#4CAF50"/>
+    <path d="M30,70 Q20,65 15,60" stroke="#4CAF50" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g></svg>`,
+  // Carnation (light pink)
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><g transform="translate(40,38)">
+    <path d="M0,-20 C5,-15 10,-8 8,0 C10,-8 15,-12 12,-20 C8,-26 4,-28 0,-20Z" fill="#ffb6c1" opacity="0.9"/>
+    <path d="M0,-20 C5,-15 10,-8 8,0 C10,-8 15,-12 12,-20 C8,-26 4,-28 0,-20Z" fill="#ffc8d4" opacity="0.85" transform="rotate(40)"/>
+    <path d="M0,-20 C5,-15 10,-8 8,0 C10,-8 15,-12 12,-20 C8,-26 4,-28 0,-20Z" fill="#ffb6c1" opacity="0.9" transform="rotate(80)"/>
+    <path d="M0,-20 C5,-15 10,-8 8,0 C10,-8 15,-12 12,-20 C8,-26 4,-28 0,-20Z" fill="#ffc8d4" opacity="0.85" transform="rotate(120)"/>
+    <path d="M0,-20 C5,-15 10,-8 8,0 C10,-8 15,-12 12,-20 C8,-26 4,-28 0,-20Z" fill="#ffb6c1" opacity="0.9" transform="rotate(160)"/>
+    <path d="M0,-20 C5,-15 10,-8 8,0 C10,-8 15,-12 12,-20 C8,-26 4,-28 0,-20Z" fill="#ffc8d4" opacity="0.85" transform="rotate(200)"/>
+    <path d="M0,-20 C5,-15 10,-8 8,0 C10,-8 15,-12 12,-20 C8,-26 4,-28 0,-20Z" fill="#ffb6c1" opacity="0.9" transform="rotate(240)"/>
+    <path d="M0,-20 C5,-15 10,-8 8,0 C10,-8 15,-12 12,-20 C8,-26 4,-28 0,-20Z" fill="#ffc8d4" opacity="0.85" transform="rotate(280)"/>
+    <path d="M0,-20 C5,-15 10,-8 8,0 C10,-8 15,-12 12,-20 C8,-26 4,-28 0,-20Z" fill="#ffb6c1" opacity="0.9" transform="rotate(320)"/>
+    <circle r="7" fill="#e75480"/>
+  </g></svg>`
+];
+
+let flInterval=null;
+
+function makeSVGFlower(){
+  const svg = flowerSVGs[Math.floor(Math.random()*flowerSVGs.length)];
+  const size = 50 + Math.random()*80; // 50px to 130px
+  const el=document.createElement('div');
+  el.className='fall-flower';
+  el.innerHTML=svg;
+  el.style.left=(Math.random()*105-2)+'%';
+  el.style.width=size+'px';
+  el.style.height=size+'px';
+  const dur=(4+Math.random()*5).toFixed(1)+'s';
+  const delay=(Math.random()*0.3).toFixed(2)+'s';
+  const rotStart=(Math.random()*360).toFixed(0);
+  const rotEnd=(parseFloat(rotStart)+(Math.random()*360-180)).toFixed(0);
+  el.style.setProperty('--fdur',dur);
+  el.style.setProperty('--fdelay',delay);
+  el.style.setProperty('--rot-start',rotStart+'deg');
+  el.style.setProperty('--rot-end',rotEnd+'deg');
+  el.style.opacity='0';
+  // inline animation with rotation
+  el.style.animation=`flowerFall ${dur} linear ${delay} 1 forwards`;
+  document.getElementById('flower-canvas').appendChild(el);
+  setTimeout(()=>el.remove(),(parseFloat(dur)+parseFloat(delay))*1000+200);
+}
+
+function startFlowers(){
+  if(flInterval) return;
+  // Burst: spawn 40 flowers immediately spread over 2s
+  for(let i=0;i<40;i++) setTimeout(makeSVGFlower, i*50);
+  // Then keep spawning continuously
+  flInterval=setInterval(()=>{
+    for(let i=0;i<4;i++) makeSVGFlower();
+  },200);
+}
+function stopFlowers(){
+  clearInterval(flInterval); flInterval=null;
+  document.getElementById('flower-canvas').innerHTML='';
+}
+</script>
+</body>
+</html>
